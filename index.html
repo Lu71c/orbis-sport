@@ -2,424 +2,758 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <!-- Ottimizzazione viewport senza restrizioni di zoom -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Centro Sportivo Michelangelo | L'Energia prende Forma</title>
-    <meta name="description" content="Allenamento, competizione e relax nel cuore di Firenze. Scopri i nostri campi da Padel, Calcio, Piscina Olimpionica e Palestra.">
+    <title>AURA | Premium Skincare &amp; Aesthetics</title>
+    <meta name="description" content="AURA - Trattamenti botanici avanzati per la cura della pelle. Formulazioni pure, dermatologicamente testate, per un rituale di bellezza quotidiano.">
 
-    <!-- Fogli di stile -->
+    <!-- Preload Nativo Prioritario per Immagine Hero -->
+    <link rel="preload" as="image" href="img/aura.hero[1].webp" fetchpriority="high">
+
+    <!-- Tipografia Google Fonts (Inter + Cormorant Garamond) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Foglio di Stile Esterno -->
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Media Queries per responsività strutturale 2x2 compatibile con layout full-viewport -->
-    <style>
-        @media (max-width: 768px) {
-            .sports-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-            #main-title {
-                font-size: clamp(1.75rem, 6vw, 2.2rem);
-            }
-        }
-    </style>
 </head>
-<body data-orbis-site="orbis-sport">
+<body data-orbis-site="orbis-store">
 
-    <!-- 1. SFONDO E OVERLAY -->
-    <div class="background-container">
-        <div class="glass-overlay"></div>
+    <!-- ======================================================================
+         1. ANNOUNCEMENT BAR (Spedizioni e Valori)
+         ====================================================================== -->
+    <!-- ORBIS-SECTION: announcement | Barra Annunci & Spedizioni -->
+    <div class="announcement-bar" data-orbis-section="announcement">
+        <!-- ORBIS-DESC --><span>Spedizione espressa gratuita per ordini superiori a € 50 &bull; Consegna in 24/48h</span><!-- /ORBIS-DESC -->
     </div>
+    <!-- /ORBIS-SECTION: announcement -->
 
-    <!-- 2. HEADER MINIMAL (Glassmorphism) -->
-    <!-- ORBIS-SECTION: brand-header | Intestazione & Logo -->
-    <header class="top-nav glass-panel" data-orbis-section="brand-header">
-        <div class="brand-container">
-            <!-- ORBIS-TITLE --><h1 class="brand-logo">MICHELANGELO <span class="brand-accent">SPORT</span></h1><!-- /ORBIS-TITLE -->
+    <!-- ======================================================================
+         2. HEADER & NAVIGAZIONE (Desktop & Mobile)
+         ====================================================================== -->
+    <header id="mainHeader">
+        <div class="header-left">
+            <button type="button" class="hamburger-btn" id="openMobileNav" aria-label="Menu di navigazione">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="desktop-nav">
+                <a href="#prodotti" class="nav-link">Collezione</a>
+                <a href="#valori" class="nav-link">Filosofia</a>
+                <a href="#" class="nav-link open-info-trigger" data-modal="ingredienti" data-orbis-track="nav-ingredienti" data-orbis-label="Header: Ingredienti">Ingredienti</a>
+                <a href="#" class="nav-link open-info-trigger" data-modal="contatti" data-orbis-track="nav-assistenza" data-orbis-label="Header: Assistenza">Assistenza</a>
+            </nav>
+        </div>
+
+        <a href="#" class="logo">AU<span>R</span>A</a>
+
+        <div class="header-right">
+            <button type="button" class="cart-toggle" id="openCartBtn" aria-label="Apri Carrello" data-orbis-track="cta-apri-carrello" data-orbis-label="Header: Apri Carrello">
+                <span class="cart-label">Carrello</span>
+                <span class="cart-icon">🛍️</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
         </div>
     </header>
-    <!-- /ORBIS-SECTION: brand-header -->
 
-    <!-- 3. SCHERMATA PRINCIPALE (Centrale) -->
-    <main class="hero-center">
-        <!-- ORBIS-SECTION: hero | Hero & Titolo Principale -->
-        <div class="hero-titles" data-orbis-section="hero">
-            <!-- ORBIS-TITLE --><h2 id="main-title">Sblocca il tuo potenziale</h2><!-- /ORBIS-TITLE -->
-            <!-- ORBIS-SUBTITLE --><p id="main-subtitle">Allenamento, competizione e relax nel cuore di Firenze.</p><!-- /ORBIS-SUBTITLE -->
+    <!-- Drawer Navigazione Mobile -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <span class="drawer-title">Menu AURA</span>
+            <button type="button" class="close-drawer" id="closeMobileNav" aria-label="Chiudi menu">&times;</button>
         </div>
-        <!-- /ORBIS-SECTION: hero -->
-
-        <!-- 4. GRIGLIA DEGLI SPORT (Touch-friendly per App) -->
-        <!-- ORBIS-SECTION: sport-aree | Aree Sportive & Discipline -->
-        <div class="sports-grid" data-orbis-section="sport-aree">
-            <a href="#palestra" class="sport-node" data-orbis-track="area-palestra" data-orbis-label="Area: Palestra &amp; Fitness">
-                <div class="node-icon">💪</div>
-                <div class="node-text">
-                    <!-- ORBIS-TITLE --><h3>PALESTRA</h3><!-- /ORBIS-TITLE -->
-                    <!-- ORBIS-DESC --><span>Area Fitness &amp; Pesi</span><!-- /ORBIS-DESC -->
-                </div>
-            </a>
-
-            <a href="#padel" class="sport-node" data-orbis-track="area-padel" data-orbis-label="Area: Prenota Padel">
-                <div class="node-icon">🎾</div>
-                <div class="node-text">
-                    <h3>PADEL</h3>
-                    <span>Prenota Campo</span>
-                </div>
-            </a>
-
-            <a href="#piscina" class="sport-node" data-orbis-track="area-piscina" data-orbis-label="Area: Piscina &amp; Relax">
-                <div class="node-icon">🏊‍♂️</div>
-                <div class="node-text">
-                    <h3>PISCINA</h3>
-                    <span>Nuoto &amp; Relax</span>
-                </div>
-            </a>
-
-            <a href="#calcio" class="sport-node" data-orbis-track="area-calcio" data-orbis-label="Area: Campi Calcio">
-                <div class="node-icon">⚽</div>
-                <div class="node-text">
-                    <h3>CALCIO</h3>
-                    <span>Campi a 5, 8 e 11</span>
-                </div>
-            </a>
-        </div>
-        <!-- /ORBIS-SECTION: sport-aree -->
-    </main>
-
-    <!-- 5. DOCK INFERIORE -->
-    <!-- ORBIS-SECTION: dock-contatti | Barra Rapida & Telefono -->
-    <nav class="bottom-dock glass-dock" data-orbis-section="dock-contatti">
-        <a href="#chi-siamo" class="dock-btn" title="Chi Siamo" data-orbis-track="dock-chi-siamo" data-orbis-label="Dock: Chi Siamo">
-            <span class="dock-icon">👥</span>
-            <span class="dock-label">Chi Siamo</span>
-        </a>
-
-        <a href="#orari-mappa" class="dock-btn" title="Mappa e Orari" data-orbis-track="dock-info-mappa" data-orbis-label="Dock: Info &amp; Mappa">
-            <span class="dock-icon">📍</span>
-            <span class="dock-label">Info</span>
-        </a>
-
-        <a href="tel:+390551234567" class="dock-btn call-action" title="Chiama Ora" data-orbis-track="dock-chiama-ora" data-orbis-label="Dock: Chiamata Diretta">
-            <span class="dock-icon">📞</span>
-            <!-- ORBIS-DESC --><span class="dock-label">Chiama</span><!-- /ORBIS-DESC -->
-        </a>
-    </nav>
-    <!-- /ORBIS-SECTION: dock-contatti -->
-
-    <!-- 6. CONTENITORE MODALI (Finestre a comparsa istantanee) -->
-    <div id="modal-overlay" class="hidden" aria-hidden="true">
-        <div id="modal-content-box" class="glass-modal">
-            <div id="modal-dynamic-body"></div>
+        <nav class="drawer-links">
+            <a href="#prodotti" class="mobile-nav-link">Tutti i Prodotti</a>
+            <a href="#valori" class="mobile-nav-link">I Nostri Valori</a>
+            <a href="#" class="mobile-nav-link open-info-trigger" data-modal="ingredienti" data-orbis-track="info-modal-ingredienti" data-orbis-label="Info Store: Principi Attivi">I Nostri Principi Attivi</a>
+            <a href="#" class="mobile-nav-link open-info-trigger" data-modal="spedizioni" data-orbis-track="info-modal-spedizioni" data-orbis-label="Info Store: Spedizioni e Resi">Spedizioni &amp; Resi</a>
+            <a href="#" class="mobile-nav-link open-info-trigger" data-modal="contatti" data-orbis-track="info-modal-contatti" data-orbis-label="Info Store: Contatti e Boutique">Contatti &amp; Boutique</a>
+        </nav>
+        <div class="drawer-footer">
+            <p>AURA Clean Aesthetics &bull; Roma &bull; Milano</p>
         </div>
     </div>
 
     <!-- ======================================================================
-         7. TEMPLATE MODALI DELLE SEZIONI (Modificabili da Console & Tracciati)
+         3. HERO PRINCIPALE
          ====================================================================== -->
-
-    <template id="tpl-modal-chi-siamo" data-title="🏛️ CHI SIAMO" data-subtitle="Il polo d'eccellenza per lo sport e il benessere a Firenze.">
-        <!-- ORBIS-SECTION: chi-siamo | Scheda Chi Siamo -->
-        <img src="img/hero-sport.webp" alt="Centro Sportivo Michelangelo" class="modal-banner-img" decoding="async" loading="lazy">
-
-        <!-- ORBIS-DESC --><div style="line-height: 1.65; color: var(--text-muted); font-size: 0.92rem; margin-bottom: 2rem;">
-            <p style="margin-bottom: 1rem;">
-                Nato nella cornice panoramica di Piazzale Michelangelo, il nostro centro sportivo è il punto di riferimento a Firenze per chi cerca preparazione atletica, competizione e relax all'aria aperta.
-            </p>
-            <p>
-                Offriamo un ambiente moderno e inclusivo: dai corsi agonistici per ragazzi fino alle attività ricreative per adulti e famiglie, con attrezzature di livello internazionale e istruttori federali qualificati.
-            </p>
-        </div><!-- /ORBIS-DESC -->
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.4rem; border-radius: 12px; border-left: 4px solid var(--primary);">
-                <div style="font-size: 2rem; margin-bottom: 0.4rem;">🏟️</div>
-                <h4 style="color: var(--primary); margin-bottom: 0.4rem;">Strutture Moderne</h4>
-                <p style="font-size: 0.83rem; color: var(--text-muted);">Piscina da 50m a sale, campi da padel panoramici, campi da calcio regolamentari e sala fitness climatizzata di 600 mq.</p>
-            </div>
-
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.4rem; border-radius: 12px; border-left: 4px solid var(--accent);">
-                <div style="font-size: 2rem; margin-bottom: 0.4rem;">🥇</div>
-                <h4 style="color: var(--accent); margin-bottom: 0.4rem;">Staff Federale</h4>
-                <p style="font-size: 0.83rem; color: var(--text-muted);">Maestri certificati FITP, FIN e preparatori atletici specializzati per lezioni individuali, di squadra o scuola kids.</p>
-            </div>
-
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.4rem; border-radius: 12px; border-left: 4px solid var(--primary);">
-                <div style="font-size: 2rem; margin-bottom: 0.4rem;">🤝</div>
-                <h4 style="color: var(--primary); margin-bottom: 0.4rem;">Comunità &amp; Sport</h4>
-                <p style="font-size: 0.83rem; color: var(--text-muted);">Oltre 40 ore di corsi settimanali, tornei estivi amatoriali, solarium a bordo vasca e un'area relax pensata per tutti.</p>
+    <!-- ORBIS-SECTION: hero | Hero & Copertina Principale -->
+    <section class="hero" data-orbis-section="hero" style="background-image: url('img/aura.hero[1].webp');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <!-- ORBIS-SUBTITLE --><span class="hero-tag">Rituale Botanico Essenziale</span><!-- /ORBIS-SUBTITLE -->
+            <!-- ORBIS-TITLE --><h1>L'armonia della pelle autentica.</h1><!-- /ORBIS-TITLE -->
+            <!-- ORBIS-DESC --><p>Formulazioni pulite, estratti botanici purissimi e attivi biotecnologici brevettati per preservare e risvegliare la luminosità naturale del tuo viso.</p><!-- /ORBIS-DESC -->
+            <div class="hero-actions">
+                <a href="#prodotti" class="btn-primary" data-orbis-track="cta-hero-catalogo" data-orbis-label="Hero: Scopri il Catalogo">Scopri il Catalogo</a>
+                <a href="#valori" class="btn-secondary" data-orbis-track="cta-hero-etica" data-orbis-label="Hero: La Nostra Etica">La Nostra Etica</a>
             </div>
         </div>
-        <!-- /ORBIS-SECTION: chi-siamo -->
-    </template>
+    </section>
+    <!-- /ORBIS-SECTION: hero -->
 
-    <template id="tpl-modal-palestra" data-title="💪 AREA FITNESS &amp; PESI" data-subtitle="Spazi ampi, attrezzature biomeccaniche d'avanguardia.">
-        <!-- ORBIS-SECTION: palestra | Scheda Palestra & Piani -->
-        <!-- ORBIS-IMG --><img src="img/palestra-principale.webp" alt="Area Palestra e Pesi" class="modal-banner-img" decoding="async" loading="lazy"><!-- /ORBIS-IMG -->
+    <!-- ======================================================================
+         4. VETRINA PRODOTTI CON RICERCA E CATEGORIE
+         ====================================================================== -->
+    <main class="store-container" id="prodotti">
 
-        <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
-                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏋️‍♂️</div>
-                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Sala Pesi (600mq)</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">Area manubri fino a 50kg, rack multipli e pedane olimpiche per il powerlifting.</p>
+        <!-- Intestazione e Controlli E-commerce -->
+        <div class="store-header">
+            <!-- ORBIS-SECTION: store-intro | Vetrina Prodotti - Intestazione -->
+            <div class="store-intro" data-orbis-section="store-intro">
+                <!-- ORBIS-SUBTITLE --><span class="section-tag">Catalogo Esclusivo</span><!-- /ORBIS-SUBTITLE -->
+                <!-- ORBIS-TITLE --><h2>La Collezione Trattamenti</h2><!-- /ORBIS-TITLE -->
+                <!-- ORBIS-DESC --><p>20 formule studiate per integrarsi sinergicamente nella tua routine quotidiana.</p><!-- /ORBIS-DESC -->
             </div>
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
-                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏃‍♀️</div>
-                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Cardio Fitness</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">Tapis roulant ed ellittiche connesse. Monitora i tuoi parametri in tempo reale.</p>
+            <!-- /ORBIS-SECTION: store-intro -->
+
+            <!-- Barra di Ricerca Live -->
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="storeSearch" placeholder="Cerca prodotto, principio attivo o texture (es. Retinolo, Vitamina C)..." aria-label="Cerca prodotti">
+                <button type="button" id="clearSearch" class="clear-search-btn hidden" aria-label="Cancella ricerca">&times;</button>
             </div>
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
-                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎵</div>
-                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Corsi Musicali</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">40+ ore/settimana di Pilates, Yoga, Spinning e Functional Training.</p>
+
+            <!-- Filtri a Pillola per Categoria -->
+            <div class="category-filters" id="categoryFilters">
+                <button type="button" class="filter-pill active" data-filter="all" data-orbis-track="filtro-store-all" data-orbis-label="Filtro Catalogo: Tutti">Tutti (20)</button>
+                <button type="button" class="filter-pill" data-filter="detersione" data-orbis-track="filtro-store-detersione" data-orbis-label="Filtro Catalogo: Detersione e Prep">Detersione &amp; Prep</button>
+                <button type="button" class="filter-pill" data-filter="sieri" data-orbis-track="filtro-store-sieri" data-orbis-label="Filtro Catalogo: Sieri e Booster">Sieri &amp; Booster</button>
+                <button type="button" class="filter-pill" data-filter="viso" data-orbis-track="filtro-store-viso" data-orbis-label="Filtro Catalogo: Creme e Viso">Creme &amp; Viso</button>
+                <button type="button" class="filter-pill" data-filter="corpo" data-orbis-track="filtro-store-corpo" data-orbis-label="Filtro Catalogo: Corpo e Mani">Corpo &amp; Mani</button>
             </div>
         </div>
 
-        <!-- ORBIS-TITLE --><h3 style="color: white; font-size: 1.2rem; margin-bottom: 1rem; text-align: center;">SCEGLI IL TUO PIANO</h3><!-- /ORBIS-TITLE -->
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
-            <!-- Trimestrale -->
-            <div style="background: rgba(4, 120, 87, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; text-align: center;">
-                <h4 style="color: white; margin-bottom: 0.5rem; text-transform: uppercase;">Trimestrale Open</h4>
-                <div style="font-size: 2.5rem; font-weight: 800; color: white;">48€<span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">/mese</span></div>
-                <p style="font-size: 0.8rem; color: var(--accent); margin-bottom: 1rem;">Risparmi 21€ sul trimestre</p>
-                <ul style="list-style: none; padding: 0; text-align: left; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8;">
-                    <li>✓ Accesso illimitato sala pesi</li>
-                    <li>✓ 2 Corsi musicali a scelta</li>
-                </ul>
-                <button type="button" onclick="simulateCheckout('Trimestrale Open', '144.00€')" data-orbis-track="conversion-palestra-trimestrale" data-orbis-label="Palestra: Piano Trimestrale Open" style="width: 100%; padding: 12px; background: #ffc439; color: #003087; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">Paga con PayPal</button>
-            </div>
-
-            <!-- Annuale (Featured) -->
-            <div style="background: rgba(4, 120, 87, 0.8); border: 2px solid var(--accent); border-radius: 16px; padding: 1.5rem; text-align: center; position: relative;">
-                <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #022c22; font-size: 0.75rem; font-weight: bold; padding: 4px 12px; border-radius: 12px;">PIÙ CONVENIENTE</div>
-                <h4 style="color: white; margin-bottom: 0.5rem; text-transform: uppercase;">Annuale Open</h4>
-                <div style="font-size: 2.8rem; font-weight: 800; color: white;">39€<span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">/mese</span></div>
-                <p style="font-size: 0.8rem; color: var(--accent); margin-bottom: 1rem;">Risparmi 192€ all'anno</p>
-                <ul style="list-style: none; padding: 0; text-align: left; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8;">
-                    <li>✓ Accesso ALL INCLUSIVE</li>
-                    <li>✓ Tutti i corsi di gruppo</li>
-                    <li>✓ 2 Sessioni Personal Trainer</li>
-                </ul>
-                <button type="button" onclick="simulateCheckout('Annuale Open', '468.00€')" data-orbis-track="conversion-palestra-annuale" data-orbis-label="Palestra: Piano Annuale Open" style="width: 100%; padding: 12px; background: #ffc439; color: #003087; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">Paga con PayPal</button>
-            </div>
-
-            <!-- Mensile -->
-            <div style="background: rgba(4, 120, 87, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; text-align: center;">
-                <h4 style="color: white; margin-bottom: 0.5rem; text-transform: uppercase;">Mensile Open</h4>
-                <div style="font-size: 2.5rem; font-weight: 800; color: white;">55€<span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">/mese</span></div>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Nessun vincolo di rinnovo</p>
-                <ul style="list-style: none; padding: 0; text-align: left; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8;">
-                    <li>✓ Accesso illimitato sala pesi</li>
-                    <li>✓ Scheda allenamento iniziale</li>
-                </ul>
-                <button type="button" onclick="simulateCheckout('Mensile Open', '55.00€')" data-orbis-track="conversion-palestra-mensile" data-orbis-label="Palestra: Piano Mensile Open" style="width: 100%; padding: 12px; background: #ffc439; color: #003087; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">Paga con PayPal</button>
-            </div>
-        </div>
-        <!-- /ORBIS-SECTION: palestra -->
-    </template>
-
-    <template id="tpl-modal-padel" data-title="🎾 CAMPI DA PADEL" data-subtitle="Strutture panoramiche con manto ufficiale WPT.">
-        <!-- ORBIS-SECTION: padel | Scheda Campi da Padel -->
-        <!-- ORBIS-IMG --><img src="img/padel-principale.webp" alt="Campi da Padel" class="modal-banner-img" decoding="async" loading="lazy"><!-- /ORBIS-IMG -->
-
-        <div id="padel-step-1">
-            <div style="text-align: center; margin-bottom: 1.5rem;">
-                <h3 id="padel-data-oggi" style="color: var(--accent); font-size: 1.2rem;">📅 Oggi</h3>
-                <!-- ORBIS-DESC --><p style="font-size: 0.85rem; color: var(--text-muted);">Seleziona uno slot orario libero per prenotare.</p><!-- /ORBIS-DESC -->
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 10px; max-width: 650px; margin: 0 auto;">
-                <!-- 09:00 Libero -->
-                <div onclick="openCoachSelection('09:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
-                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">09:00</div>
-                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
-                </div>
-                <!-- 10:00 Occupato -->
-                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 14px 6px; border-radius: 8px; text-align: center; opacity: 0.6;">
-                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">10:00</div>
-                    <div style="font-size: 0.7rem; color: #ef4444; text-transform: uppercase;">Occupato</div>
-                </div>
-                <!-- 11:00 Libero -->
-                <div onclick="openCoachSelection('11:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
-                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">11:00</div>
-                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
-                </div>
-                <!-- 12:00 Occupato -->
-                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 14px 6px; border-radius: 8px; text-align: center; opacity: 0.6;">
-                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">12:00</div>
-                    <div style="font-size: 0.7rem; color: #ef4444; text-transform: uppercase;">Occupato</div>
-                </div>
-                <!-- 15:00 Libero -->
-                <div onclick="openCoachSelection('15:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
-                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">15:00</div>
-                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
-                </div>
-                <!-- 16:00 Occupato -->
-                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 14px 6px; border-radius: 8px; text-align: center; opacity: 0.6;">
-                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">16:00</div>
-                    <div style="font-size: 0.7rem; color: #ef4444; text-transform: uppercase;">Occupato</div>
-                </div>
-                <!-- 17:00 Libero -->
-                <div onclick="openCoachSelection('17:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
-                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">17:00</div>
-                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
-                </div>
-                <!-- 18:00 Occupato -->
-                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 14px 6px; border-radius: 8px; text-align: center; opacity: 0.6;">
-                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">18:00</div>
-                    <div style="font-size: 0.7rem; color: #ef4444; text-transform: uppercase;">Occupato</div>
-                </div>
-                <!-- 19:00 Libero -->
-                <div onclick="openCoachSelection('19:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
-                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">19:00</div>
-                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
-                </div>
-            </div>
+        <!-- Messaggio Nessun Risultato (Nascosto di default) -->
+        <div id="noResults" class="no-results-box hidden">
+            <p>Nessun trattamento trovato per i criteri selezionati.</p>
+            <button type="button" class="btn-secondary reset-filters-btn" id="resetFiltersBtn">Mostra tutti i prodotti</button>
         </div>
 
-        <!-- Flusso Step 2 (Scelta Maestro) -->
-        <div id="padel-step-2" style="display: none; text-align: center;">
-            <button type="button" onclick="backToPadelSlots()" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; margin-bottom: 1rem; font-size: 0.9rem;">← Torna agli orari</button>
-            <h3 style="color: white; margin-bottom: 0.5rem;">Slot delle <span id="selected-padel-time" style="color: var(--primary);"></span></h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Seleziona un maestro per la sessione o prenota il campo libero.</p>
+        <!-- Griglia Prodotti Protetta da Tagliafuoco Store -->
+        <div class="product-grid" id="productGrid">
+            <!-- ORBIS-STORE: main-catalog | Collezione Trattamenti -->
+<!-- ORBIS-STORE-TEMPLATE
+            <article class="product-card {{priority_class}} {{stock_class}}" data-orbis-product="{{id}}" data-category="all" data-name="{{name}}" data-actives="{{description}}">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="{{image}}" class="product-img" decoding="async" loading="lazy" alt="{{name}}">
+                        <div class="overlay">{{description}}</div>
+                        {{badge_html}}
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">{{stock_label}}</span>
+                        <h3>{{name}}</h3>
+                        <p class="product-desc-snippet">{{description}}</p>
+                        <div class="product-price">{{price_html}}</div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="{{id}}" data-name="{{name}}" data-price="{{effective_price}}" data-img="{{image}}" {{disabled_attr}}>{{cta_label}}</button>
+                </div>
+            </article>
+            -->
+<article class="product-card priority-high in-stock" data-orbis-product="p1" data-category="all" data-name="Siero Illuminante" data-actives="Uniforma l&#x27;incarnato e contrasta lo stress ossidativo quotidiano.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/siero.illuminante[1].webp" class="product-img" decoding="async" loading="lazy" alt="Siero Illuminante">
+                        <div class="overlay">Uniforma l&#x27;incarnato e contrasta lo stress ossidativo quotidiano.</div>
+                        <span class="orbis-badge badge-featured">In Evidenza</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Siero Illuminante</h3>
+                        <p class="product-desc-snippet">Uniforma l&#x27;incarnato e contrasta lo stress ossidativo quotidiano.</p>
+                        <div class="product-price"><span class="current-price">€43.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p1" data-name="Siero Illuminante" data-price="43.00" data-img="img/siero.illuminante[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-high in-stock" data-orbis-product="p9" data-category="all" data-name="Siero Retinolo Puro 1%" data-actives="Stimola il turnover cellulare e riduce rughe e discromie evidenti.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/siero.retinolo.puro.1%25[1].webp" class="product-img" decoding="async" loading="lazy" alt="Siero Retinolo Puro 1%">
+                        <div class="overlay">Stimola il turnover cellulare e riduce rughe e discromie evidenti.</div>
+                        <span class="orbis-badge badge-featured">In Evidenza</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Siero Retinolo Puro 1%</h3>
+                        <p class="product-desc-snippet">Stimola il turnover cellulare e riduce rughe e discromie evidenti.</p>
+                        <div class="product-price"><span class="current-price">€85.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p9" data-name="Siero Retinolo Puro 1%" data-price="85.00" data-img="img/siero.retinolo.puro.1%25[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p2" data-category="all" data-name="Crema Rigenerante Notte" data-actives="Azione riparatrice profonda con rilascio graduale durante il sonno.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/crema.rigenerante.notte[1].webp" class="product-img" decoding="async" loading="lazy" alt="Crema Rigenerante Notte">
+                        <div class="overlay">Azione riparatrice profonda con rilascio graduale durante il sonno.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Crema Rigenerante Notte</h3>
+                        <p class="product-desc-snippet">Azione riparatrice profonda con rilascio graduale durante il sonno.</p>
+                        <div class="product-price"><span class="current-price">€68.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p2" data-name="Crema Rigenerante Notte" data-price="68.00" data-img="img/crema.rigenerante.notte[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p3" data-category="all" data-name="Detergente Purificante" data-actives="Deterge senza intaccare la barriera idrolipidica cutanea.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/detergente.purificante[1].webp" class="product-img" decoding="async" loading="lazy" alt="Detergente Purificante">
+                        <div class="overlay">Deterge senza intaccare la barriera idrolipidica cutanea.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Detergente Purificante</h3>
+                        <p class="product-desc-snippet">Deterge senza intaccare la barriera idrolipidica cutanea.</p>
+                        <div class="product-price"><span class="current-price">€28.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p3" data-name="Detergente Purificante" data-price="28.00" data-img="img/detergente.purificante[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p4" data-category="all" data-name="Tonico Riequilibrante" data-actives="Ristabilisce il pH ottimale e affina la grana dei pori.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/tonico.riequilibrante[1].webp" class="product-img" decoding="async" loading="lazy" alt="Tonico Riequilibrante">
+                        <div class="overlay">Ristabilisce il pH ottimale e affina la grana dei pori.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Tonico Riequilibrante</h3>
+                        <p class="product-desc-snippet">Ristabilisce il pH ottimale e affina la grana dei pori.</p>
+                        <div class="product-price"><span class="current-price">€20.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p4" data-name="Tonico Riequilibrante" data-price="20.00" data-img="img/tonico.riequilibrante[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p5" data-category="all" data-name="Maschera Detox Argilla" data-actives="Purifica in profondità catturando le micro-particelle inquinanti.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/maschera.detox.argilla[1].webp" class="product-img" decoding="async" loading="lazy" alt="Maschera Detox Argilla">
+                        <div class="overlay">Purifica in profondità catturando le micro-particelle inquinanti.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Maschera Detox Argilla</h3>
+                        <p class="product-desc-snippet">Purifica in profondità catturando le micro-particelle inquinanti.</p>
+                        <div class="product-price"><span class="current-price">€35.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p5" data-name="Maschera Detox Argilla" data-price="35.00" data-img="img/maschera.detox.argilla[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p6" data-category="all" data-name="Olio Corpo Vellutante" data-actives="Nutrimento satinato a rapido assorbimento senza effetto unto.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/olio.corpo.vellutante[1].webp" class="product-img" decoding="async" loading="lazy" alt="Olio Corpo Vellutante">
+                        <div class="overlay">Nutrimento satinato a rapido assorbimento senza effetto unto.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Olio Corpo Vellutante</h3>
+                        <p class="product-desc-snippet">Nutrimento satinato a rapido assorbimento senza effetto unto.</p>
+                        <div class="product-price"><span class="current-price">€40.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p6" data-name="Olio Corpo Vellutante" data-price="40.00" data-img="img/olio.corpo.vellutante[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p7" data-category="all" data-name="Esfoliante Enzimatico Viso" data-actives="Elimina le cellule morte senza sfregamento meccanico aggressivo.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/esfoliante.enzimatico.viso[1].webp" class="product-img" decoding="async" loading="lazy" alt="Esfoliante Enzimatico Viso">
+                        <div class="overlay">Elimina le cellule morte senza sfregamento meccanico aggressivo.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Esfoliante Enzimatico Viso</h3>
+                        <p class="product-desc-snippet">Elimina le cellule morte senza sfregamento meccanico aggressivo.</p>
+                        <div class="product-price"><span class="current-price">€31.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p7" data-name="Esfoliante Enzimatico Viso" data-price="31.00" data-img="img/esfoliante.enzimatico.viso[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p8" data-category="all" data-name="Crema Contorno Occhi" data-actives="Drena borse e occhiaie donando freschezza istantanea allo sguardo.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/crema.contorno.occhi[1].webp" class="product-img" decoding="async" loading="lazy" alt="Crema Contorno Occhi">
+                        <div class="overlay">Drena borse e occhiaie donando freschezza istantanea allo sguardo.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Crema Contorno Occhi</h3>
+                        <p class="product-desc-snippet">Drena borse e occhiaie donando freschezza istantanea allo sguardo.</p>
+                        <div class="product-price"><span class="current-price">€48.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p8" data-name="Crema Contorno Occhi" data-price="48.00" data-img="img/crema.contorno.occhi[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p10" data-category="all" data-name="Essenza Idratante Profonda" data-actives="Fortifica il microbioma cutaneo favorendo l&#x27;assorbimento dei trattamenti.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/essenza.idratante.profonda[1].webp" class="product-img" decoding="async" loading="lazy" alt="Essenza Idratante Profonda">
+                        <div class="overlay">Fortifica il microbioma cutaneo favorendo l&#x27;assorbimento dei trattamenti.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Essenza Idratante Profonda</h3>
+                        <p class="product-desc-snippet">Fortifica il microbioma cutaneo favorendo l&#x27;assorbimento dei trattamenti.</p>
+                        <div class="product-price"><span class="current-price">€38.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p10" data-name="Essenza Idratante Profonda" data-price="38.00" data-img="img/essenza.idratante.profonda[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p11" data-category="all" data-name="Balsamo Labbra Riparatore" data-actives="Lenisce screpolature e protegge dagli agenti atmosferici avversi.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/balsamo.labbra.riparatore[1].webp" class="product-img" decoding="async" loading="lazy" alt="Balsamo Labbra Riparatore">
+                        <div class="overlay">Lenisce screpolature e protegge dagli agenti atmosferici avversi.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Balsamo Labbra Riparatore</h3>
+                        <p class="product-desc-snippet">Lenisce screpolature e protegge dagli agenti atmosferici avversi.</p>
+                        <div class="product-price"><span class="current-price">€18.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p11" data-name="Balsamo Labbra Riparatore" data-price="18.00" data-img="img/balsamo.labbra.riparatore[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p12" data-category="all" data-name="Lozione Corpo Esfoliante" data-actives="Leviga rugosità e peli incarniti per una pelle morbida come seta.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/lozione.corpo.esfoliante[1].webp" class="product-img" decoding="async" loading="lazy" alt="Lozione Corpo Esfoliante">
+                        <div class="overlay">Leviga rugosità e peli incarniti per una pelle morbida come seta.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Lozione Corpo Esfoliante</h3>
+                        <p class="product-desc-snippet">Leviga rugosità e peli incarniti per una pelle morbida come seta.</p>
+                        <div class="product-price"><span class="current-price">€36.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p12" data-name="Lozione Corpo Esfoliante" data-price="36.00" data-img="img/lozione.corpo.esfoliante[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p13" data-category="all" data-name="Crema Mani Protettiva" data-actives="Scudo invisibile contro lavaggi frequenti e disidratazione.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/crema.mani.protettiva[1].webp" class="product-img" decoding="async" loading="lazy" alt="Crema Mani Protettiva">
+                        <div class="overlay">Scudo invisibile contro lavaggi frequenti e disidratazione.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Crema Mani Protettiva</h3>
+                        <p class="product-desc-snippet">Scudo invisibile contro lavaggi frequenti e disidratazione.</p>
+                        <div class="product-price"><span class="current-price">€24.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p13" data-name="Crema Mani Protettiva" data-price="24.00" data-img="img/crema.mani.protettiva[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p14" data-category="all" data-name="Olio Viso Rigenerante" data-actives="Gocce preziose di lipidi vegetali per illuminare le pelli secche o spente.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/olio.viso.rigenerante[1].webp" class="product-img" decoding="async" loading="lazy" alt="Olio Viso Rigenerante">
+                        <div class="overlay">Gocce preziose di lipidi vegetali per illuminare le pelli secche o spente.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Olio Viso Rigenerante</h3>
+                        <p class="product-desc-snippet">Gocce preziose di lipidi vegetali per illuminare le pelli secche o spente.</p>
+                        <div class="product-price"><span class="current-price">€55.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p14" data-name="Olio Viso Rigenerante" data-price="55.00" data-img="img/olio.viso.rigenerante[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p15" data-category="all" data-name="Siero Niacinamide 10%" data-actives="Regolarizza la produzione sebacea attenuando rossori e lucidità.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/siero.niacinamide.10%25[1].webp" class="product-img" decoding="async" loading="lazy" alt="Siero Niacinamide 10%">
+                        <div class="overlay">Regolarizza la produzione sebacea attenuando rossori e lucidità.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Siero Niacinamide 10%</h3>
+                        <p class="product-desc-snippet">Regolarizza la produzione sebacea attenuando rossori e lucidità.</p>
+                        <div class="product-price"><span class="current-price">€42.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p15" data-name="Siero Niacinamide 10%" data-price="42.00" data-img="img/siero.niacinamide.10%25[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p16" data-category="all" data-name="Detergente Oleoso Struccante" data-actives="Scioglie trucco waterproof e filtri solari trasformandosi in latte.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/detergente.oleoso.struccante[1].webp" class="product-img" decoding="async" loading="lazy" alt="Detergente Oleoso Struccante">
+                        <div class="overlay">Scioglie trucco waterproof e filtri solari trasformandosi in latte.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Detergente Oleoso Struccante</h3>
+                        <p class="product-desc-snippet">Scioglie trucco waterproof e filtri solari trasformandosi in latte.</p>
+                        <div class="product-price"><span class="current-price">€30.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p16" data-name="Detergente Oleoso Struccante" data-price="30.00" data-img="img/detergente.oleoso.struccante[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p17" data-category="all" data-name="Scrub Corpo Levigante" data-actives="Cristalli marini imbevuti di oli essenziali per riattivare il microcircolo.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/scrub.corpo.levigante[1].webp" class="product-img" decoding="async" loading="lazy" alt="Scrub Corpo Levigante">
+                        <div class="overlay">Cristalli marini imbevuti di oli essenziali per riattivare il microcircolo.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Scrub Corpo Levigante</h3>
+                        <p class="product-desc-snippet">Cristalli marini imbevuti di oli essenziali per riattivare il microcircolo.</p>
+                        <div class="product-price"><span class="current-price">€45.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p17" data-name="Scrub Corpo Levigante" data-price="45.00" data-img="img/scrub.corpo.levigante[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p18" data-category="all" data-name="Booster Vitamina E Pura" data-actives="Difesa intensiva da mescolare alla crema giorno o applicare puro.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/booster.vitamina.e.pura[1].webp" class="product-img" decoding="async" loading="lazy" alt="Booster Vitamina E Pura">
+                        <div class="overlay">Difesa intensiva da mescolare alla crema giorno o applicare puro.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Booster Vitamina E Pura</h3>
+                        <p class="product-desc-snippet">Difesa intensiva da mescolare alla crema giorno o applicare puro.</p>
+                        <div class="product-price"><span class="current-price">€60.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p18" data-name="Booster Vitamina E Pura" data-price="60.00" data-img="img/booster.vitamina.e.pura[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p19" data-category="all" data-name="Crema Collo e Décolleté" data-actives="Contrasta il rilassamento cutaneo e le linee orizzontali del collo.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/crema.collo.e.decollete[1].webp" class="product-img" decoding="async" loading="lazy" alt="Crema Collo e Décolleté">
+                        <div class="overlay">Contrasta il rilassamento cutaneo e le linee orizzontali del collo.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Crema Collo e Décolleté</h3>
+                        <p class="product-desc-snippet">Contrasta il rilassamento cutaneo e le linee orizzontali del collo.</p>
+                        <div class="product-price"><span class="current-price">€72.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p19" data-name="Crema Collo e Décolleté" data-price="72.00" data-img="img/crema.collo.e.decollete[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<article class="product-card priority-normal in-stock" data-orbis-product="p20" data-category="all" data-name="Patch Occhi Idrogel (Set)" data-actives="Trattamento flash defaticante per un risveglio immediato dello sguardo.">
+                <div class="card-content">
+                    <div class="image-wrapper">
+                        <img src="img/patch.occhi.idrogel.(set)[1].webp" class="product-img" decoding="async" loading="lazy" alt="Patch Occhi Idrogel (Set)">
+                        <div class="overlay">Trattamento flash defaticante per un risveglio immediato dello sguardo.</div>
+                        
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat-label">Disponibile</span>
+                        <h3>Patch Occhi Idrogel (Set)</h3>
+                        <p class="product-desc-snippet">Trattamento flash defaticante per un risveglio immediato dello sguardo.</p>
+                        <div class="product-price"><span class="current-price">€26.00</span></div>
+                    </div>
+                </div>
+                <div class="card-action">
+                    <button class="add-to-cart" data-id="p20" data-name="Patch Occhi Idrogel (Set)" data-price="26.00" data-img="img/patch.occhi.idrogel.(set)[1].webp" >Aggiungi al carrello</button>
+                </div>
+            </article>
+<!-- /ORBIS-STORE: main-catalog -->
+        </div>
+    </main>
 
-            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 400px; margin: 0 auto;">
-                <button type="button" onclick="prenotaPadel('Senza Maestro')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--primary); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
-                    <span>🔓</span> Campo Libero (Nessun Maestro)
-                </button>
-                <button type="button" onclick="prenotaPadel('King')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--accent); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
-                    <span>🥇</span> Maestro Marco "King"
-                </button>
-                <button type="button" onclick="prenotaPadel('Swing')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--accent); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
-                    <span>🎾</span> Maestra Elena "Swing"
-                </button>
-                <button type="button" onclick="prenotaPadel('Flash')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--accent); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
-                    <span>⚡</span> Maestro Alex "Flash"
-                </button>
-                <button type="button" onclick="prenotaPadel('Prof')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--accent); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
-                    <span>🎓</span> Maestra Giulia "Prof" (Kids)
-                </button>
+    <!-- ======================================================================
+         5. SEZIONE VALORI & FILOSOFIA DI BRAND
+         ====================================================================== -->
+    <!-- ORBIS-SECTION: valori | Valori & Filosofia di Brand -->
+    <section class="brand-values-section" id="valori" data-orbis-section="valori">
+        <div class="values-header">
+            <!-- ORBIS-SUBTITLE --><span class="section-tag">I Nostri Standard</span><!-- /ORBIS-SUBTITLE -->
+            <!-- ORBIS-TITLE --><h2>La promessa di formulazione AURA</h2><!-- /ORBIS-TITLE -->
+            <!-- ORBIS-DESC --><p>Non crediamo nei compromessi tra sicurezza dermatologica e rispetto ambientale.</p><!-- /ORBIS-DESC -->
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🌿</div>
+                <h3>100% Clean Formulation</h3>
+                <p>Niente parabeni, siliconi sintetici, fragranze artificiali o solfati. Solo principi attivi biodisponibili e tracciabili.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🐰</div>
+                <h3>Cruelty-Free &amp; Vegan</h3>
+                <p>Certificati e mai testati su animali in alcuna fase della filiera. Rispetto totale per la biodiversità del pianeta.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">♻️</div>
+                <h3>Packaging a Impatto Zero</h3>
+                <p>Flaconi in vetro ambrato riciclato per preservare i principi attivi fotosensibili e imballaggi compostabili certificati.</p>
             </div>
         </div>
-        <!-- /ORBIS-SECTION: padel -->
-    </template>
+    </section>
+    <!-- /ORBIS-SECTION: valori -->
 
-    <template id="tpl-modal-piscina" data-title="🏊‍♂️ PISCINA OLIMPIONICA" data-subtitle="Allenamento, fitness in acqua e relax a bordo vasca.">
-        <!-- ORBIS-SECTION: piscina | Scheda Piscina Olimpionica -->
-        <!-- ORBIS-IMG --><img src="img/piscina-principale.webp" alt="Piscina Centro Sportivo" class="modal-banner-img" decoding="async" loading="lazy"><!-- /ORBIS-IMG -->
+    <!-- ======================================================================
+         6. CARRELLO LATERALE POTENZIATO (+ e - quantità)
+         ====================================================================== -->
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <aside class="cart-sidebar" id="cartSidebar" aria-label="Carrello della spesa">
+        <div class="cart-header">
+            <div class="cart-title-wrapper">
+                <h3>Il tuo Carrello</h3>
+                <span class="cart-items-indicator" id="cartItemsIndicator">(0 articoli)</span>
+            </div>
+            <button type="button" class="close-cart" id="closeCartBtn" aria-label="Chiudi Carrello">&times;</button>
+        </div>
 
-        <!-- ORBIS-DESC --><div class="grid-2x2">
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-top: 3px solid #3a7bd5;">
-                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏊‍♂️</div>
-                <h4 style="color: white; margin-bottom: 0.5rem;">Vasca 50m</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">Depurazione a sale, corsie per velocità differenziate, acqua a temperatura controllata.</p>
+        <!-- Banner Spedizione Gratuita nel carrello -->
+        <div class="free-shipping-progress" id="freeShippingBanner">
+            <p id="shippingStatusText">Aggiungi € 50.00 per la <strong>Spedizione Gratuita</strong></p>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="shippingProgressBar" style="width: 0%;"></div>
             </div>
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-top: 3px solid #3a7bd5;">
-                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌊</div>
-                <h4 style="color: white; margin-bottom: 0.5rem;">Acquagym</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">Fitness musicale in vasca dedicata. Ideale per tonificare senza impatto sulle articolazioni.</p>
-            </div>
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-top: 3px solid #3a7bd5;">
-                <div style="font-size: 2rem; margin-bottom: 0.5rem;">👶</div>
-                <h4 style="color: white; margin-bottom: 0.5rem;">Scuola Kids</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">Corsi per bambini 3-12 anni con istruttori federali FIN. Massima sicurezza.</p>
-            </div>
-            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-top: 3px solid #3a7bd5;">
-                <div style="font-size: 2rem; margin-bottom: 0.5rem;">☀️</div>
-                <h4 style="color: white; margin-bottom: 0.5rem;">Solarium</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">Gradinata relax con lettini e ombrelloni per rigenerarsi dopo l'allenamento.</p>
-            </div>
-        </div><!-- /ORBIS-DESC -->
-        <!-- /ORBIS-SECTION: piscina -->
-    </template>
+        </div>
 
-    <template id="tpl-modal-calcio" data-title="⚽ IL GRANDE CALCIO" data-subtitle="Campi a 5, 8 e 11 con erba sintetica e naturale.">
-        <!-- ORBIS-SECTION: calcio | Scheda Campi da Calcio & Tornei -->
-        <div id="calcio-form-wrapper">
-            <!-- ORBIS-IMG --><img src="img/calcio-principale.webp" alt="Campi da Calcio Michelangelo" class="modal-banner-img" decoding="async" loading="lazy"><!-- /ORBIS-IMG -->
+        <!-- Lista Articoli Carrello -->
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Popolato dinamicamente da store.js -->
+        </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-                <div style="background: rgba(2, 44, 34, 0.5); padding: 1.2rem; border-radius: 12px; text-align: center;">
-                    <div style="font-size: 2rem;">👟</div>
-                    <h4 style="color: var(--primary);">Calcio a 5</h4>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">3 campi coperti/scoperti</span>
+        <!-- Footer Carrello con Riepilogo e Checkout -->
+        <div class="cart-footer">
+            <div class="cart-subtotal-row">
+                <span>Subtotale</span>
+                <span id="cartSubtotalUI">€ 0.00</span>
+            </div>
+            <div class="cart-subtotal-row shipping-row">
+                <span>Spedizione</span>
+                <span id="cartShippingUI">Calcolata al checkout</span>
+            </div>
+            <div class="cart-total-row">
+                <span>Totale Ordine</span>
+                <span id="cartTotalUI">€ 0.00</span>
+            </div>
+            <button type="button" class="checkout-btn" id="openCheckoutBtn" data-orbis-track="cta-procedi-checkout" data-orbis-label="Carrello: Procedi al Checkout">Procedi al Checkout</button>
+            <p class="secure-checkout-hint">🔒 Pagamenti cifrati SSL a 256-bit &bull; Reso facile entro 30 giorni</p>
+        </div>
+    </aside>
+
+    <!-- ======================================================================
+         7. MODALE CHECKOUT REALISTICO (DATI + METODO PAGAMENTO)
+         ====================================================================== -->
+    <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="closeCheckoutBtn" aria-label="Chiudi checkout">&times;</button>
+
+            <div id="checkoutFormStep">
+                <div class="modal-header">
+                    <span class="section-tag">Checkout Sicuro</span>
+                    <h2>Completa il tuo Ordine</h2>
+                    <p>Inserisci i dati per la spedizione e seleziona il metodo di pagamento preferito.</p>
                 </div>
-                <div style="background: rgba(2, 44, 34, 0.5); padding: 1.2rem; border-radius: 12px; text-align: center;">
-                    <div style="font-size: 2rem;">🏃‍♂️</div>
-                    <h4 style="color: var(--primary);">Calcio a 8</h4>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">2 campi con manto drenante</span>
-                </div>
-                <div style="background: rgba(2, 44, 34, 0.5); padding: 1.2rem; border-radius: 12px; text-align: center;">
-                    <div style="font-size: 2rem;">🏟️</div>
-                    <h4 style="color: var(--primary);">Calcio a 11</h4>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">Erba naturale e tribune</span>
-                </div>
-            </div>
 
-            <div style="background: rgba(4, 120, 87, 0.35); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.5rem;">
-                <!-- ORBIS-TITLE --><h3 style="color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; text-align: center;">Iscrivi la tua Squadra al Torneo</h3><!-- /ORBIS-TITLE -->
-
-                <form onsubmit="submitCalcioForm(event)" style="display: flex; flex-direction: column; gap: 1rem; max-width: 500px; margin: 0 auto;">
-                    <input type="text" id="team-name" placeholder="Nome della Squadra" required style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(2, 44, 34, 0.7); color: white;">
-                    <input type="text" id="captain" placeholder="Nome Capitano" required style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(2, 44, 34, 0.7); color: white;">
-
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <input type="tel" id="phone" placeholder="Telefono" required style="flex: 1; min-width: 180px; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(2, 44, 34, 0.7); color: white;">
-                        <select id="tournament-type" required style="flex: 1; min-width: 180px; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(2, 44, 34, 0.7); color: white;">
-                            <option value="" disabled selected>Scegli Torneo...</option>
-                            <option value="C5 Estivo">Torneo Estivo (Calcio a 5)</option>
-                            <option value="C8 Apertura">Campionato Apertura (Calcio a 8)</option>
-                        </select>
+                <form id="checkoutForm" class="checkout-form">
+                    <div class="form-section-title">1. Informazioni di Spedizione</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderName">Nome e Cognome *</label>
+                            <input type="text" id="orderName" placeholder="Es. Laura Rossi" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderEmail">Email *</label>
+                            <input type="email" id="orderEmail" placeholder="laura.rossi@email.it" required>
+                        </div>
                     </div>
 
-                    <button type="submit" style="background: var(--primary); color: #022c22; border: none; padding: 14px; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: background 0.3s; margin-top: 0.5rem;">GENERA PASS ISCRIZIONE</button>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderAddress">Indirizzo e N. Civico *</label>
+                            <input type="text" id="orderAddress" placeholder="Via Condotti, 12" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderCity">Città e CAP *</label>
+                            <input type="text" id="orderCity" placeholder="Roma, 00187" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">2. Metodo di Pagamento</div>
+                    <div class="payment-methods-grid">
+                        <label class="payment-radio-label active">
+                            <input type="radio" name="paymentMethod" value="Carta di Credito" checked>
+                            <span class="payment-box">
+                                <span class="payment-icon">💳</span>
+                                <strong>Carta di Credito</strong>
+                                <small>Visa, Mastercard, Amex</small>
+                            </span>
+                        </label>
+                        <label class="payment-radio-label">
+                            <input type="radio" name="paymentMethod" value="PayPal">
+                            <span class="payment-box">
+                                <span class="payment-icon">🅿️</span>
+                                <strong>PayPal</strong>
+                                <small>Transazione Immediata</small>
+                            </span>
+                        </label>
+                        <label class="payment-radio-label">
+                            <input type="radio" name="paymentMethod" value="Apple Pay / Google Pay">
+                            <span class="payment-box">
+                                <span class="payment-icon">📱</span>
+                                <strong>Pay Rapido</strong>
+                                <small>Apple Pay / Google Pay</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="order-summary-box">
+                        <div class="summary-line">
+                            <span>Articoli (<span id="modalSummaryCount">0</span>)</span>
+                            <span id="modalSummaryItems">€ 0.00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Spedizione Espressa</span>
+                            <span id="modalSummaryShipping">Gratuita</span>
+                        </div>
+                        <div class="summary-line total">
+                            <strong>Totale Dovuto</strong>
+                            <strong id="modalSummaryTotal">€ 0.00</strong>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-submit-order" id="submitOrderBtn">Conferma ed Effettua Ordine</button>
                 </form>
             </div>
-        </div>
 
-        <!-- Pass Squadra Generato & Conversione WhatsApp -->
-        <div id="calcio-pass-result" style="display: none; text-align: center; padding: 2rem 1rem;">
-            <div style="font-size: 4rem; margin-bottom: 1rem;">🎫</div>
-            <h2 style="color: var(--accent); margin-bottom: 0.5rem;">Pass Ufficiale Generato</h2>
-            <p style="color: white;">La pre-iscrizione per la squadra <strong id="calcio-pass-team"></strong> al <strong id="calcio-pass-tournament"></strong> è confermata.</p>
+            <!-- Schermata di Conferma Ordine Finale -->
+            <div id="checkoutSuccessStep" class="checkout-success hidden">
+                <div class="success-icon">✨</div>
+                <h2>Ordine Confermato!</h2>
+                <p>Grazie per aver scelto AURA. Il tuo rituale di bellezza è in preparazione presso i nostri laboratori.</p>
 
-            <div style="margin: 2rem auto; background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 12px; border: 2px dashed var(--accent); display: inline-block;">
-                <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">Codice Squadra</p>
-                <h3 id="calcio-pass-code" style="font-size: 2.5rem; letter-spacing: 4px; color: var(--primary); font-family: monospace;">CUP-0000</h3>
-            </div>
+                <div class="order-receipt-card">
+                    <div class="receipt-header">
+                        <span>RICEVUTA ORDINE</span>
+                        <strong id="receiptOrderId">#AURA-98214</strong>
+                    </div>
+                    <div class="receipt-body">
+                        <p><strong>Destinatario:</strong> <span id="receiptName">-</span></p>
+                        <p><strong>Indirizzo:</strong> <span id="receiptAddress">-</span></p>
+                        <p><strong>Metodo Pagamento:</strong> <span id="receiptPayment">-</span></p>
+                        <p><strong>Importo Transazione:</strong> <span id="receiptTotal">-</span></p>
+                    </div>
+                </div>
 
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Invia ora un messaggio alla segreteria per convalidare il pass e bloccare il posto.</p>
-
-            <a id="btn-calcio-whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-orbis-track="conversion-calcio-whatsapp" data-orbis-label="Conversione Calcio: Invio Pass WhatsApp" style="background: #25D366; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
-                💬 Invia Pass su WhatsApp
-            </a>
-        </div>
-        <!-- /ORBIS-SECTION: calcio -->
-    </template>
-
-    <template id="tpl-modal-orari-mappa" data-title="📍 CONTATTI E INFO" data-subtitle="Siamo aperti 7 giorni su 7.">
-        <!-- ORBIS-SECTION: orari-mappa | Scheda Orari, Contatti & Mappa -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
-            <!-- ORBIS-DESC --><div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
-                <h3 style="color: var(--primary); margin-bottom: 1rem;">Michelangelo Sport</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">📍 Piazzale Michelangelo, 50125 Firenze (FI)</p>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">📞 +39 055 1234567</p>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">✉️ info@michelangelosport.it</p>
-
-                <h4 style="color: white; margin-bottom: 0.5rem; font-size: 0.9rem;">Orari di Apertura</h4>
-                <p style="color: var(--accent); font-size: 0.85rem;">Lun - Sab: 06:30 - 23:00</p>
-                <p style="color: var(--accent); font-size: 0.85rem;">Domenica: 08:00 - 20:00</p>
-            </div><!-- /ORBIS-DESC -->
-
-            <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--glass-border); min-height: 250px;">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2881.564478144087!2d11.262529815494236!3d43.76295597911762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a54054a3dc4fb%3A0xb3fc4902dcfe8650!2sPiazzale%20Michelangelo!5e0!3m2!1sit!2sit!4v1689255000000!5m2!1sit!2sit" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" title="Mappa Michelangelo Sport Firenze"></iframe>
+                <div class="success-actions">
+                    <button type="button" class="btn-primary" id="continueShoppingBtn">Continua lo Shopping</button>
+                </div>
             </div>
         </div>
-        <!-- /ORBIS-SECTION: orari-mappa -->
-    </template>
+    </div>
 
-    <!-- SCRIPT (Motore Logico) -->
-    <script src="js/modals.js" defer></script>
+    <!-- ======================================================================
+         8. MODALE INFORMATIVO (Ingredienti, Spedizioni, Contatti)
+         ====================================================================== -->
+    <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="closeInfoBtn" aria-label="Chiudi informazioni">&times;</button>
+            <div id="infoModalBody">
+                <!-- Contenuti iniettati via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         9. FOOTER UFFICIALE
+         ====================================================================== -->
+    <!-- ORBIS-SECTION: footer | Footer, Boutique & Contatti -->
+    <footer data-orbis-section="footer">
+        <div class="footer-top">
+            <div class="footer-col brand-col">
+                <!-- ORBIS-TITLE --><div class="logo footer-logo">AU<span>R</span>A</div><!-- /ORBIS-TITLE -->
+                <!-- ORBIS-DESC --><p>Laboratorio botanico ad alta efficacia. Ispirato alla purezza della natura, guidato dal rigore della dermatologia moderna.</p><!-- /ORBIS-DESC -->
+            </div>
+            <div class="footer-col">
+                <h4>Esplora</h4>
+                <a href="#prodotti">Tutti i Trattamenti</a>
+                <a href="#valori">I Nostri Principi</a>
+                <a href="#" class="open-info-trigger" data-modal="ingredienti" data-orbis-track="info-modal-ingredienti" data-orbis-label="Info Store: Principi Attivi">Glossario Attivi</a>
+            </div>
+            <div class="footer-col">
+                <h4>Assistenza Clienti</h4>
+                <a href="#" class="open-info-trigger" data-modal="spedizioni" data-orbis-track="info-modal-spedizioni" data-orbis-label="Info Store: Spedizioni e Resi">Spedizioni e Consegne</a>
+                <a href="#" class="open-info-trigger" data-modal="resi" data-orbis-track="info-modal-resi" data-orbis-label="Info Store: Politica di Reso">Politica di Reso</a>
+                <a href="#" class="open-info-trigger" data-modal="contatti" data-orbis-track="info-modal-contatti" data-orbis-label="Info Store: Contatti e Boutique">Contatta il Supporto</a>
+            </div>
+            <div class="footer-col">
+                <h4>Boutique &amp; Lab</h4>
+                <p>Via dei Condotti, 12 &bull; 00187 Roma (RM)</p>
+                <p>Email: concierge@auraskincare.it</p>
+                <p>Tel: +39 06 9876 5432</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AURA Aesthetics. Tutti i diritti riservati. P.IVA 09876543210</p>
+            <p class="credits">Architettura Store Single-Page sviluppata con <strong>The Orbis Project</strong></p>
+        </div>
+    </footer>
+    <!-- /ORBIS-SECTION: footer -->
+
+    <!-- Motore Logico dello Store -->
+    <script src="js/store.js" defer></script>
 </body>
 </html>
