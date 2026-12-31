@@ -3,48 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <!-- Ottimizzazione viewport senza restrizioni di zoom -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Centro Sportivo Michelangelo | L'Energia prende Forma</title>
     <meta name="description" content="Allenamento, competizione e relax nel cuore di Firenze. Scopri i nostri campi da Padel, Calcio, Piscina Olimpionica e Palestra.">
-    
+
+    <!-- Preload sfondo principale -->
+    <link rel="preload" as="image" href="img/hero-sport.webp" fetchpriority="high">
+
     <!-- Fogli di stile -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Media Queries per responsività strutturale esplicita -->
+    <!-- Media Queries per responsività strutturale 2x2 compatibile con layout full-viewport -->
     <style>
         @media (max-width: 768px) {
             .sports-grid {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
+                gap: 12px;
             }
             #main-title {
-                font-size: 2.2rem;
-            }
-            .bottom-dock {
-                padding: 10px;
-            }
-        }
-        @media (max-width: 480px) {
-            .sports-grid {
-                grid-template-columns: 1fr;
-            }
-            #main-title {
-                font-size: 1.8rem;
+                font-size: clamp(1.75rem, 6vw, 2.2rem);
             }
         }
     </style>
 </head>
 <body data-orbis-site="orbis-sport">
 
-    <!-- 1. SFONDO E OVERLAY (Immagine hero-sport.jpg nitida e visibile da CSS) -->
+    <!-- 1. SFONDO E OVERLAY -->
     <div class="background-container">
         <div class="glass-overlay"></div>
     </div>
 
     <!-- 2. HEADER MINIMAL (Glassmorphism) -->
     <!-- ORBIS-SECTION: brand-header | Intestazione & Logo -->
-    <header class="top-nav glass-panel">
+    <header class="top-nav glass-panel" data-orbis-section="brand-header">
         <div class="brand-container">
             <!-- ORBIS-TITLE --><h1 class="brand-logo">MICHELANGELO <span class="brand-accent">SPORT</span></h1><!-- /ORBIS-TITLE -->
         </div>
@@ -54,7 +46,7 @@
     <!-- 3. SCHERMATA PRINCIPALE (Centrale) -->
     <main class="hero-center">
         <!-- ORBIS-SECTION: hero | Hero & Titolo Principale -->
-        <div class="hero-titles">
+        <div class="hero-titles" data-orbis-section="hero">
             <!-- ORBIS-TITLE --><h2 id="main-title">Sblocca il tuo potenziale</h2><!-- /ORBIS-TITLE -->
             <!-- ORBIS-SUBTITLE --><p id="main-subtitle">Allenamento, competizione e relax nel cuore di Firenze.</p><!-- /ORBIS-SUBTITLE -->
         </div>
@@ -62,16 +54,16 @@
 
         <!-- 4. GRIGLIA DEGLI SPORT (Touch-friendly per App) -->
         <!-- ORBIS-SECTION: sport-aree | Aree Sportive & Discipline -->
-        <div class="sports-grid">
-            <a href="#palestra" class="sport-node" data-orbis-page="palestra" data-orbis-track="area-palestra" data-orbis-label="Area: Palestra & Fitness">
+        <div class="sports-grid" data-orbis-section="sport-aree">
+            <a href="#palestra" class="sport-node" data-orbis-track="area-palestra" data-orbis-label="Area: Palestra &amp; Fitness">
                 <div class="node-icon">💪</div>
                 <div class="node-text">
                     <!-- ORBIS-TITLE --><h3>PALESTRA</h3><!-- /ORBIS-TITLE -->
                     <!-- ORBIS-DESC --><span>Area Fitness &amp; Pesi</span><!-- /ORBIS-DESC -->
                 </div>
             </a>
-            
-            <a href="#padel" class="sport-node" data-orbis-page="padel" data-orbis-track="area-padel" data-orbis-label="Area: Prenota Padel">
+
+            <a href="#padel" class="sport-node" data-orbis-track="area-padel" data-orbis-label="Area: Prenota Padel">
                 <div class="node-icon">🎾</div>
                 <div class="node-text">
                     <h3>PADEL</h3>
@@ -79,7 +71,7 @@
                 </div>
             </a>
 
-            <a href="#piscina" class="sport-node" data-orbis-page="piscina" data-orbis-track="area-piscina" data-orbis-label="Area: Piscina & Relax">
+            <a href="#piscina" class="sport-node" data-orbis-track="area-piscina" data-orbis-label="Area: Piscina &amp; Relax">
                 <div class="node-icon">🏊‍♂️</div>
                 <div class="node-text">
                     <h3>PISCINA</h3>
@@ -87,7 +79,7 @@
                 </div>
             </a>
 
-            <a href="#calcio" class="sport-node" data-orbis-page="calcio" data-orbis-track="area-calcio" data-orbis-label="Area: Campi Calcio">
+            <a href="#calcio" class="sport-node" data-orbis-track="area-calcio" data-orbis-label="Area: Campi Calcio">
                 <div class="node-icon">⚽</div>
                 <div class="node-text">
                     <h3>CALCIO</h3>
@@ -98,32 +90,19 @@
         <!-- /ORBIS-SECTION: sport-aree -->
     </main>
 
-    <!-- Ancoraggi Nativi Nascosti (Progressive Enhancement - Fallback no-JS) -->
-    <div style="height: 0; width: 0; overflow: hidden; position: absolute;" aria-hidden="true">
-        <div id="palestra"></div>
-        <div id="padel"></div>
-        <div id="piscina"></div>
-        <div id="calcio"></div>
-        <div id="chi-siamo"></div>
-        <div id="orari-mappa"></div>
-    </div>
-
-    <!-- 5. DOCK INFERIORE (Aggiornata: Chi Siamo al posto del tasto Home ridondante) -->
+    <!-- 5. DOCK INFERIORE -->
     <!-- ORBIS-SECTION: dock-contatti | Barra Rapida & Telefono -->
-    <nav class="bottom-dock glass-dock">
-        <!-- Nuova scheda Chi Siamo -->
-        <a href="#chi-siamo" class="dock-btn" title="Chi Siamo" data-orbis-page="chi-siamo" data-orbis-track="dock-chi-siamo" data-orbis-label="Dock: Chi Siamo">
+    <nav class="bottom-dock glass-dock" data-orbis-section="dock-contatti">
+        <a href="#chi-siamo" class="dock-btn" title="Chi Siamo" data-orbis-track="dock-chi-siamo" data-orbis-label="Dock: Chi Siamo">
             <span class="dock-icon">👥</span>
             <span class="dock-label">Chi Siamo</span>
         </a>
-        
-        <!-- Scheda Contatti, Mappa e Orari -->
-        <a href="#orari-mappa" class="dock-btn" title="Mappa e Orari" data-orbis-page="orari-mappa" data-orbis-track="dock-info-mappa" data-orbis-label="Dock: Info & Mappa">
+
+        <a href="#orari-mappa" class="dock-btn" title="Mappa e Orari" data-orbis-track="dock-info-mappa" data-orbis-label="Dock: Info &amp; Mappa">
             <span class="dock-icon">📍</span>
             <span class="dock-label">Info</span>
         </a>
-        
-        <!-- Chiamata diretta -->
+
         <a href="tel:+390551234567" class="dock-btn call-action" title="Chiama Ora" data-orbis-track="dock-chiama-ora" data-orbis-label="Dock: Chiamata Diretta">
             <span class="dock-icon">📞</span>
             <!-- ORBIS-DESC --><span class="dock-label">Chiama</span><!-- /ORBIS-DESC -->
@@ -132,11 +111,316 @@
     <!-- /ORBIS-SECTION: dock-contatti -->
 
     <!-- 6. CONTENITORE MODALI (Finestre a comparsa istantanee) -->
-    <div id="modal-overlay" class="hidden">
+    <div id="modal-overlay" class="hidden" aria-hidden="true">
         <div id="modal-content-box" class="glass-modal">
             <div id="modal-dynamic-body"></div>
         </div>
     </div>
+
+    <!-- ======================================================================
+         7. TEMPLATE MODALI DELLE SEZIONI (Modificabili da Console & Tracciati)
+         ====================================================================== -->
+
+    <template id="tpl-modal-chi-siamo" data-title="🏛️ CHI SIAMO" data-subtitle="Il polo d'eccellenza per lo sport e il benessere a Firenze.">
+        <!-- ORBIS-SECTION: chi-siamo | Scheda Chi Siamo -->
+        <img src="img/hero-sport.webp" alt="Centro Sportivo Michelangelo" class="modal-banner-img" decoding="async" loading="lazy">
+
+        <!-- ORBIS-DESC --><div style="line-height: 1.65; color: var(--text-muted); font-size: 0.92rem; margin-bottom: 2rem;">
+            <p style="margin-bottom: 1rem;">
+                Nato nella cornice panoramica di Piazzale Michelangelo, il nostro centro sportivo è il punto di riferimento a Firenze per chi cerca preparazione atletica, competizione e relax all'aria aperta.
+            </p>
+            <p>
+                Offriamo un ambiente moderno e inclusivo: dai corsi agonistici per ragazzi fino alle attività ricreative per adulti e famiglie, con attrezzature di livello internazionale e istruttori federali qualificati.
+            </p>
+        </div><!-- /ORBIS-DESC -->
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.4rem; border-radius: 12px; border-left: 4px solid var(--primary);">
+                <div style="font-size: 2rem; margin-bottom: 0.4rem;">🏟️</div>
+                <h4 style="color: var(--primary); margin-bottom: 0.4rem;">Strutture Moderne</h4>
+                <p style="font-size: 0.83rem; color: var(--text-muted);">Piscina da 50m a sale, campi da padel panoramici, campi da calcio regolamentari e sala fitness climatizzata di 600 mq.</p>
+            </div>
+
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.4rem; border-radius: 12px; border-left: 4px solid var(--accent);">
+                <div style="font-size: 2rem; margin-bottom: 0.4rem;">🥇</div>
+                <h4 style="color: var(--accent); margin-bottom: 0.4rem;">Staff Federale</h4>
+                <p style="font-size: 0.83rem; color: var(--text-muted);">Maestri certificati FITP, FIN e preparatori atletici specializzati per lezioni individuali, di squadra o scuola kids.</p>
+            </div>
+
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.4rem; border-radius: 12px; border-left: 4px solid var(--primary);">
+                <div style="font-size: 2rem; margin-bottom: 0.4rem;">🤝</div>
+                <h4 style="color: var(--primary); margin-bottom: 0.4rem;">Comunità &amp; Sport</h4>
+                <p style="font-size: 0.83rem; color: var(--text-muted);">Oltre 40 ore di corsi settimanali, tornei estivi amatoriali, solarium a bordo vasca e un'area relax pensata per tutti.</p>
+            </div>
+        </div>
+        <!-- /ORBIS-SECTION: chi-siamo -->
+    </template>
+
+    <template id="tpl-modal-palestra" data-title="💪 AREA FITNESS &amp; PESI" data-subtitle="Spazi ampi, attrezzature biomeccaniche d'avanguardia.">
+        <!-- ORBIS-SECTION: palestra | Scheda Palestra & Piani -->
+        <!-- ORBIS-IMG --><img src="img/palestra-principale.webp" alt="Area Palestra e Pesi" class="modal-banner-img" decoding="async" loading="lazy"><!-- /ORBIS-IMG -->
+
+        <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏋️‍♂️</div>
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Sala Pesi (600mq)</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Area manubri fino a 50kg, rack multipli e pedane olimpiche per il powerlifting.</p>
+            </div>
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏃‍♀️</div>
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Cardio Fitness</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Tapis roulant ed ellittiche connesse. Monitora i tuoi parametri in tempo reale.</p>
+            </div>
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎵</div>
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Corsi Musicali</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">40+ ore/settimana di Pilates, Yoga, Spinning e Functional Training.</p>
+            </div>
+        </div>
+
+        <!-- ORBIS-TITLE --><h3 style="color: white; font-size: 1.2rem; margin-bottom: 1rem; text-align: center;">SCEGLI IL TUO PIANO</h3><!-- /ORBIS-TITLE -->
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+            <!-- Trimestrale -->
+            <div style="background: rgba(4, 120, 87, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; text-align: center;">
+                <h4 style="color: white; margin-bottom: 0.5rem; text-transform: uppercase;">Trimestrale Open</h4>
+                <div style="font-size: 2.5rem; font-weight: 800; color: white;">48€<span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">/mese</span></div>
+                <p style="font-size: 0.8rem; color: var(--accent); margin-bottom: 1rem;">Risparmi 21€ sul trimestre</p>
+                <ul style="list-style: none; padding: 0; text-align: left; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8;">
+                    <li>✓ Accesso illimitato sala pesi</li>
+                    <li>✓ 2 Corsi musicali a scelta</li>
+                </ul>
+                <button type="button" onclick="simulateCheckout('Trimestrale Open', '144.00€')" data-orbis-track="conversion-palestra-trimestrale" data-orbis-label="Palestra: Piano Trimestrale Open" style="width: 100%; padding: 12px; background: #ffc439; color: #003087; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">Paga con PayPal</button>
+            </div>
+
+            <!-- Annuale (Featured) -->
+            <div style="background: rgba(4, 120, 87, 0.8); border: 2px solid var(--accent); border-radius: 16px; padding: 1.5rem; text-align: center; position: relative;">
+                <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #022c22; font-size: 0.75rem; font-weight: bold; padding: 4px 12px; border-radius: 12px;">PIÙ CONVENIENTE</div>
+                <h4 style="color: white; margin-bottom: 0.5rem; text-transform: uppercase;">Annuale Open</h4>
+                <div style="font-size: 2.8rem; font-weight: 800; color: white;">39€<span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">/mese</span></div>
+                <p style="font-size: 0.8rem; color: var(--accent); margin-bottom: 1rem;">Risparmi 192€ all'anno</p>
+                <ul style="list-style: none; padding: 0; text-align: left; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8;">
+                    <li>✓ Accesso ALL INCLUSIVE</li>
+                    <li>✓ Tutti i corsi di gruppo</li>
+                    <li>✓ 2 Sessioni Personal Trainer</li>
+                </ul>
+                <button type="button" onclick="simulateCheckout('Annuale Open', '468.00€')" data-orbis-track="conversion-palestra-annuale" data-orbis-label="Palestra: Piano Annuale Open" style="width: 100%; padding: 12px; background: #ffc439; color: #003087; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">Paga con PayPal</button>
+            </div>
+
+            <!-- Mensile -->
+            <div style="background: rgba(4, 120, 87, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; text-align: center;">
+                <h4 style="color: white; margin-bottom: 0.5rem; text-transform: uppercase;">Mensile Open</h4>
+                <div style="font-size: 2.5rem; font-weight: 800; color: white;">55€<span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">/mese</span></div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Nessun vincolo di rinnovo</p>
+                <ul style="list-style: none; padding: 0; text-align: left; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8;">
+                    <li>✓ Accesso illimitato sala pesi</li>
+                    <li>✓ Scheda allenamento iniziale</li>
+                </ul>
+                <button type="button" onclick="simulateCheckout('Mensile Open', '55.00€')" data-orbis-track="conversion-palestra-mensile" data-orbis-label="Palestra: Piano Mensile Open" style="width: 100%; padding: 12px; background: #ffc439; color: #003087; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">Paga con PayPal</button>
+            </div>
+        </div>
+        <!-- /ORBIS-SECTION: palestra -->
+    </template>
+
+    <template id="tpl-modal-padel" data-title="🎾 CAMPI DA PADEL" data-subtitle="Strutture panoramiche con manto ufficiale WPT.">
+        <!-- ORBIS-SECTION: padel | Scheda Campi da Padel -->
+        <!-- ORBIS-IMG --><img src="img/padel-principale.webp" alt="Campi da Padel" class="modal-banner-img" decoding="async" loading="lazy"><!-- /ORBIS-IMG -->
+
+        <div id="padel-step-1">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <h3 id="padel-data-oggi" style="color: var(--accent); font-size: 1.2rem;">📅 Oggi</h3>
+                <!-- ORBIS-DESC --><p style="font-size: 0.85rem; color: var(--text-muted);">Seleziona uno slot orario libero per prenotare.</p><!-- /ORBIS-DESC -->
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 10px; max-width: 650px; margin: 0 auto;">
+                <!-- 09:00 Libero -->
+                <div onclick="openCoachSelection('09:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">09:00</div>
+                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
+                </div>
+                <!-- 10:00 Occupato -->
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 14px 6px; border-radius: 8px; text-align: center; opacity: 0.6;">
+                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">10:00</div>
+                    <div style="font-size: 0.7rem; color: #ef4444; text-transform: uppercase;">Occupato</div>
+                </div>
+                <!-- 11:00 Libero -->
+                <div onclick="openCoachSelection('11:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">11:00</div>
+                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
+                </div>
+                <!-- 12:00 Occupato -->
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 14px 6px; border-radius: 8px; text-align: center; opacity: 0.6;">
+                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">12:00</div>
+                    <div style="font-size: 0.7rem; color: #ef4444; text-transform: uppercase;">Occupato</div>
+                </div>
+                <!-- 15:00 Libero -->
+                <div onclick="openCoachSelection('15:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">15:00</div>
+                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
+                </div>
+                <!-- 16:00 Occupato -->
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 14px 6px; border-radius: 8px; text-align: center; opacity: 0.6;">
+                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">16:00</div>
+                    <div style="font-size: 0.7rem; color: #ef4444; text-transform: uppercase;">Occupato</div>
+                </div>
+                <!-- 17:00 Libero -->
+                <div onclick="openCoachSelection('17:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">17:00</div>
+                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
+                </div>
+                <!-- 18:00 Occupato -->
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 14px 6px; border-radius: 8px; text-align: center; opacity: 0.6;">
+                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">18:00</div>
+                    <div style="font-size: 0.7rem; color: #ef4444; text-transform: uppercase;">Occupato</div>
+                </div>
+                <!-- 19:00 Libero -->
+                <div onclick="openCoachSelection('19:00')" style="background: rgba(34, 197, 94, 0.15); border: 1px solid var(--primary); padding: 14px 6px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                    <div style="font-size: 1.15rem; font-weight: bold; color: white;">19:00</div>
+                    <div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; font-weight: bold;">Libero</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flusso Step 2 (Scelta Maestro) -->
+        <div id="padel-step-2" style="display: none; text-align: center;">
+            <button type="button" onclick="backToPadelSlots()" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; margin-bottom: 1rem; font-size: 0.9rem;">← Torna agli orari</button>
+            <h3 style="color: white; margin-bottom: 0.5rem;">Slot delle <span id="selected-padel-time" style="color: var(--primary);"></span></h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Seleziona un maestro per la sessione o prenota il campo libero.</p>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 400px; margin: 0 auto;">
+                <button type="button" onclick="prenotaPadel('Senza Maestro')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--primary); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                    <span>🔓</span> Campo Libero (Nessun Maestro)
+                </button>
+                <button type="button" onclick="prenotaPadel('King')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--accent); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                    <span>🥇</span> Maestro Marco "King"
+                </button>
+                <button type="button" onclick="prenotaPadel('Swing')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--accent); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                    <span>🎾</span> Maestra Elena "Swing"
+                </button>
+                <button type="button" onclick="prenotaPadel('Flash')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--accent); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                    <span>⚡</span> Maestro Alex "Flash"
+                </button>
+                <button type="button" onclick="prenotaPadel('Prof')" style="padding: 12px; background: rgba(2, 44, 34, 0.8); border: 1px solid var(--accent); color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                    <span>🎓</span> Maestra Giulia "Prof" (Kids)
+                </button>
+            </div>
+        </div>
+        <!-- /ORBIS-SECTION: padel -->
+    </template>
+
+    <template id="tpl-modal-piscina" data-title="🏊‍♂️ PISCINA OLIMPIONICA" data-subtitle="Allenamento, fitness in acqua e relax a bordo vasca.">
+        <!-- ORBIS-SECTION: piscina | Scheda Piscina Olimpionica -->
+        <!-- ORBIS-IMG --><img src="img/piscina-principale.webp" alt="Piscina Centro Sportivo" class="modal-banner-img" decoding="async" loading="lazy"><!-- /ORBIS-IMG -->
+
+        <!-- ORBIS-DESC --><div class="grid-2x2">
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-top: 3px solid #3a7bd5;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏊‍♂️</div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">Vasca 50m</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Depurazione a sale, corsie per velocità differenziate, acqua a temperatura controllata.</p>
+            </div>
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-top: 3px solid #3a7bd5;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌊</div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">Acquagym</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Fitness musicale in vasca dedicata. Ideale per tonificare senza impatto sulle articolazioni.</p>
+            </div>
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-top: 3px solid #3a7bd5;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">👶</div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">Scuola Kids</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Corsi per bambini 3-12 anni con istruttori federali FIN. Massima sicurezza.</p>
+            </div>
+            <div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-top: 3px solid #3a7bd5;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">☀️</div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">Solarium</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Gradinata relax con lettini e ombrelloni per rigenerarsi dopo l'allenamento.</p>
+            </div>
+        </div><!-- /ORBIS-DESC -->
+        <!-- /ORBIS-SECTION: piscina -->
+    </template>
+
+    <template id="tpl-modal-calcio" data-title="⚽ IL GRANDE CALCIO" data-subtitle="Campi a 5, 8 e 11 con erba sintetica e naturale.">
+        <!-- ORBIS-SECTION: calcio | Scheda Campi da Calcio & Tornei -->
+        <div id="calcio-form-wrapper">
+            <!-- ORBIS-IMG --><img src="img/calcio-principale.webp" alt="Campi da Calcio Michelangelo" class="modal-banner-img" decoding="async" loading="lazy"><!-- /ORBIS-IMG -->
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <div style="background: rgba(2, 44, 34, 0.5); padding: 1.2rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem;">👟</div>
+                    <h4 style="color: var(--primary);">Calcio a 5</h4>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">3 campi coperti/scoperti</span>
+                </div>
+                <div style="background: rgba(2, 44, 34, 0.5); padding: 1.2rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem;">🏃‍♂️</div>
+                    <h4 style="color: var(--primary);">Calcio a 8</h4>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">2 campi con manto drenante</span>
+                </div>
+                <div style="background: rgba(2, 44, 34, 0.5); padding: 1.2rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem;">🏟️</div>
+                    <h4 style="color: var(--primary);">Calcio a 11</h4>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Erba naturale e tribune</span>
+                </div>
+            </div>
+
+            <div style="background: rgba(4, 120, 87, 0.35); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.5rem;">
+                <!-- ORBIS-TITLE --><h3 style="color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; text-align: center;">Iscrivi la tua Squadra al Torneo</h3><!-- /ORBIS-TITLE -->
+
+                <form onsubmit="submitCalcioForm(event)" style="display: flex; flex-direction: column; gap: 1rem; max-width: 500px; margin: 0 auto;">
+                    <input type="text" id="team-name" placeholder="Nome della Squadra" required style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(2, 44, 34, 0.7); color: white;">
+                    <input type="text" id="captain" placeholder="Nome Capitano" required style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(2, 44, 34, 0.7); color: white;">
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <input type="tel" id="phone" placeholder="Telefono" required style="flex: 1; min-width: 180px; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(2, 44, 34, 0.7); color: white;">
+                        <select id="tournament-type" required style="flex: 1; min-width: 180px; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(2, 44, 34, 0.7); color: white;">
+                            <option value="" disabled selected>Scegli Torneo...</option>
+                            <option value="C5 Estivo">Torneo Estivo (Calcio a 5)</option>
+                            <option value="C8 Apertura">Campionato Apertura (Calcio a 8)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" style="background: var(--primary); color: #022c22; border: none; padding: 14px; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: background 0.3s; margin-top: 0.5rem;">GENERA PASS ISCRIZIONE</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pass Squadra Generato & Conversione WhatsApp -->
+        <div id="calcio-pass-result" style="display: none; text-align: center; padding: 2rem 1rem;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎫</div>
+            <h2 style="color: var(--accent); margin-bottom: 0.5rem;">Pass Ufficiale Generato</h2>
+            <p style="color: white;">La pre-iscrizione per la squadra <strong id="calcio-pass-team"></strong> al <strong id="calcio-pass-tournament"></strong> è confermata.</p>
+
+            <div style="margin: 2rem auto; background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 12px; border: 2px dashed var(--accent); display: inline-block;">
+                <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">Codice Squadra</p>
+                <h3 id="calcio-pass-code" style="font-size: 2.5rem; letter-spacing: 4px; color: var(--primary); font-family: monospace;">CUP-0000</h3>
+            </div>
+
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Invia ora un messaggio alla segreteria per convalidare il pass e bloccare il posto.</p>
+
+            <a id="btn-calcio-whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-orbis-track="conversion-calcio-whatsapp" data-orbis-label="Conversione Calcio: Invio Pass WhatsApp" style="background: #25D366; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                💬 Invia Pass su WhatsApp
+            </a>
+        </div>
+        <!-- /ORBIS-SECTION: calcio -->
+    </template>
+
+    <template id="tpl-modal-orari-mappa" data-title="📍 CONTATTI E INFO" data-subtitle="Siamo aperti 7 giorni su 7.">
+        <!-- ORBIS-SECTION: orari-mappa | Scheda Orari, Contatti & Mappa -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <!-- ORBIS-DESC --><div style="background: rgba(2, 44, 34, 0.5); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Michelangelo Sport</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">📍 Piazzale Michelangelo, 50125 Firenze (FI)</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">📞 +39 055 1234567</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">✉️ info@michelangelosport.it</p>
+
+                <h4 style="color: white; margin-bottom: 0.5rem; font-size: 0.9rem;">Orari di Apertura</h4>
+                <p style="color: var(--accent); font-size: 0.85rem;">Lun - Sab: 06:30 - 23:00</p>
+                <p style="color: var(--accent); font-size: 0.85rem;">Domenica: 08:00 - 20:00</p>
+            </div><!-- /ORBIS-DESC -->
+
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--glass-border); min-height: 250px;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2881.564478144087!2d11.262529815494236!3d43.76295597911762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a54054a3dc4fb%3A0xb3fc4902dcfe8650!2sPiazzale%20Michelangelo!5e0!3m2!1sit!2sit!4v1689255000000!5m2!1sit!2sit" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" title="Mappa Michelangelo Sport Firenze"></iframe>
+            </div>
+        </div>
+        <!-- /ORBIS-SECTION: orari-mappa -->
+    </template>
 
     <!-- SCRIPT (Motore Logico) -->
     <script src="js/modals.js" defer></script>
